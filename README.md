@@ -60,11 +60,17 @@ Switching from demo to real backend is one environment variable; no UI code chan
 
 ## Run locally
 
-**API** (needs .NET 8 SDK and SQL Server LocalDB or any SQL Server):
+**API** (needs .NET 10 SDK and SQL Server LocalDB or any SQL Server):
 
 ```bash
 cd backend/OpsBoard.Api
 dotnet run --launch-profile https     # https://localhost:7080/swagger
+```
+
+Using SQL Server Express instead of LocalDB? Override the connection string:
+
+```bash
+export ConnectionStrings__Default='Server=.\SQLEXPRESS;Database=OpsBoard;Trusted_Connection=True;TrustServerCertificate=True'
 ```
 
 Sign in with `admin@opsboard.app` / `demo1234` (Admin) or `viewer@opsboard.app` / `demo1234` (read-only).
