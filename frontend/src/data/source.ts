@@ -164,7 +164,14 @@ class ApiSource implements DataSource {
     })
     if (!res.ok) {
       const body = await res.text()
-      throw new Error(body || `${res.status} ${res.statusText}`)
+      let message = body
+      try {
+        const parsed = JSON.parse(body) as unknown
+        message = typeof parsed === 'string' ? parsed : ((parsed as { title?: string; detail?: string }).detail ?? (parsed as { title?: string }).title ?? body)
+      } catch {
+        /* plain-text body */
+      }
+      throw new Error(message || `${res.status} ${res.statusText}`)
     }
     return res.status === 204 ? (undefined as T) : ((await res.json()) as T)
   }

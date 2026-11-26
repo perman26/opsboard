@@ -49,14 +49,33 @@ Switching from demo to real backend is one environment variable; no UI code chan
 | GET / POST | `/api/orders` | order with lines (server checks and reserves stock) |
 | PUT | `/api/orders/{id}/status` | `{ status }` (cancel returns stock) |
 
+## Back-end highlights
+
+- **Minimal APIs** grouped by resource, Swagger UI with a JWT "Authorize" button
+- **EF Core + SQL Server**: owned collections for invoice and order lines, decimal precision, unique indexes on numbers and SKUs
+- **Stock safety**: orders check stock server-side, take prices from the catalogue (never from the client), and use a `rowversion` concurrency token so two orders can't oversell the same item
+- **Auth**: hashed passwords, JWT bearer tokens, `Admin` policy on every write
+- **No secrets in the repo**: the JWT key comes from configuration; in Development a random key is generated
+- Seeds a year of realistic demo data on first run
+
 ## Run locally
+
+**API** (needs .NET 8 SDK and SQL Server LocalDB or any SQL Server):
+
+```bash
+cd backend/OpsBoard.Api
+dotnet run --launch-profile https     # https://localhost:7080/swagger
+```
+
+Sign in with `admin@opsboard.app` / `demo1234` (Admin) or `viewer@opsboard.app` / `demo1234` (read-only).
+
+**Front-end:**
 
 ```bash
 cd frontend
 npm install
-npm run dev            # demo mode, sample data
-# or against the API:
-VITE_API_URL=https://localhost:7080 npm run dev
+npm run dev                                  # demo mode, sample data
+VITE_API_URL=https://localhost:7080 npm run dev   # against the API
 ```
 
 ## License
